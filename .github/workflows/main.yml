@@ -52,12 +52,12 @@ jobs:
         run: bash ci/build-docker.sh
       - name: push docker
         run: bash ci/push-docker.sh
-  SnycTest:
+  SnykTest:
     runs-on: ubuntu-latest
     steps:
       - name: Clone down repository
         uses: actions/checkout@v4       
-      - name: Install snyc
+      - name: Install snyk
         run: |
             curl --compressed https://downloads.snyk.io/cli/stable/snyk-linux -o snyk
             chmod +x ./snyk
