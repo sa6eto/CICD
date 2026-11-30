@@ -52,6 +52,28 @@ jobs:
         run: bash ci/build-docker.sh
       - name: push docker
         run: bash ci/push-docker.sh
+  Component-test:
+    runs-on: ubuntu-latest
+    needs: [Docker-image]
+    steps:
+      - name: Download code
+        uses: action/download-artifacts@v4
+        with:
+          name: code
+          path: .
+      - name: Execute component test
+        run: bash ci/component-test.sh
+  Performance-test:
+    runs-on: ubuntu-latest
+    needs: [Docker-image]
+    steps:
+      - name: Download code
+        uses: action/download-artifacts@v4
+        with:
+          name: code
+          path: .
+      - name: Execute perfomance test
+        run: bash ci/performance-test.sh
   SnykTest:
     runs-on: ubuntu-latest
     steps:
