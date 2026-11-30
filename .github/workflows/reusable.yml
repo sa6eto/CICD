@@ -22,7 +22,7 @@ jobs:
       summary: ${{ steps.call-summary.outputs.summary }}
       summary_text: ${{ steps.format.outputs.summary_text }}
     steps:
-      - uses: action/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Call summary composite action
         id: call-summary
